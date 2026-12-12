@@ -9,6 +9,10 @@
   "login": "Log in",
   "logged-in-as": "You are logged in as $1",
   "logout": "Log out",
+  "dashboard-participants": "Total participants",
+  "dashboard-title": "Contest dashboard",
+  "dashboard-proofread": "Net proofreading count",
+  "dashboard-validated": "Net validation count",
 
   "stats-summary": "$1 {{PLURAL:$2|person|people}} {{PLURAL:$2|has|have}} taken part in $3 {{PLURAL:$4|contest|contests}}.",
 
