@@ -51,6 +51,33 @@
 <div id="scores">
     <h3>{{ msg('scores') }}</h3>
     {% if can_view_scores %}
+        {% set total_contributions = 0 %}
+        {% set total_validations = 0 %}
+        {% for score in scores %}
+            {% set total_contributions = total_contributions + score.contributions %}
+            {% set total_validations = total_validations + score.validations %}
+        {% endfor %}
+        <section id="dashboard" class="mb-4" aria-labelledby="dashboard-heading">
+            <h4 id="dashboard-heading">{{ msg('dashboard-title') }}</h4>
+            <dl class="row g-3">
+                <div class="col-sm-6 col-lg-3">
+                    <dt>{{ msg('dashboard-participants') }}</dt>
+                    <dd class="fs-3">{{ scores|length }}</dd>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <dt>{{ msg('dashboard-proofread') }}</dt>
+                    <dd class="fs-3">{{ total_contributions - total_validations }}</dd>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <dt>{{ msg('dashboard-validated') }}</dt>
+                    <dd class="fs-3">{{ total_validations }}</dd>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <dt>{{ msg('contributions') }}</dt>
+                    <dd class="fs-3">{{ total_contributions }}</dd>
+                </div>
+            </dl>
+        </section>
         <table class="table sortable-theme-bootstrap" data-sortable>
             <caption style="caption-side: top">{{ msg('scores-legend', [score_calculation_interval~'']) }}</caption>
             <thead>
